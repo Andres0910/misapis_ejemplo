@@ -4,13 +4,11 @@ let isConnected = false;
 
 const conectarAMongoDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      keepAlive: true,
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log("✅ Conectado a MongoDB Atlas");
+    
+    await mongoose.connect(process.env.MONGO_URI);
+        isConnected = true;
+        console.log('Conectados a MongoDB'.blue);
+    
   } catch (error) {
     console.error("❌ Error al conectar MongoDB:", error);
   }
